@@ -36,7 +36,7 @@ async function readBody(request) {
 
 export default {
   async fetch(request) {
-    const key = process.env.APP_ACCESS_KEY;
+    const key = process.env.BABYBOO_KEY ?? process.env.APP_ACCESS_KEY;
     const url = new URL(request.url);
     const action = url.searchParams.get('action');
     const now = Math.floor(Date.now() / 1000);

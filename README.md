@@ -8,10 +8,10 @@ Website catatan satu keluarga untuk menyusui, ganti popok, dan kondisi bayi. Jam
 2. Impor repositori yang berisi folder proyek ini ke Vercel. Pilih **Other** sebagai Framework Preset jika diminta. Jika proyek berada di subfolder, pilih subfolder tersebut sebagai Root Directory. Alternatifnya, jalankan `npx vercel` dari folder proyek.
 3. Di **Settings → Environment Variables**, tambahkan:
    - `DATABASE_URL` dengan connection string dari Neon **Connect**. Gunakan koneksi dengan SSL.
-   - `APP_ACCESS_KEY` dengan kunci acak khusus keluarga. Buat dengan `openssl rand -hex 32` dan simpan di pengelola kata sandi. Bagikan hanya kepada pengasuh yang boleh melihat serta menambah catatan.
+   - `BABYBOO_KEY` dengan kunci acak khusus keluarga. Buat dengan `openssl rand -hex 32` dan simpan di pengelola kata sandi. Bagikan hanya kepada pengasuh yang boleh melihat serta menambah catatan.
 4. Deploy ulang setelah mengisi variabel. Untuk deploy production lewat CLI, jalankan `npx vercel --prod`.
 5. Buka URL HTTPS, masuk dengan kunci keluarga, lalu cek bahwa satu catatan percobaan muncul di riwayat.
 
 Untuk pengembangan lokal, gunakan Node.js 22, `npm ci`, kemudian `npx vercel dev` dengan variabel yang sama dan database pengembangan tersendiri. Peramban modern mengizinkan cookie Secure pada localhost. Gunakan database terpisah untuk preview jika preview diaktifkan.
 
-Mengganti `APP_ACCESS_KEY` dan menerbitkan ulang aplikasi akan membatalkan sesi sebelumnya.
+Mengganti `BABYBOO_KEY` dan menerbitkan ulang aplikasi akan membatalkan sesi sebelumnya.
