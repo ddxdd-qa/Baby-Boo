@@ -1,0 +1,53 @@
+:root{color-scheme:light;--ink:#202f28;--muted:#536159;--green:#234f3e;--line:#dbe3db;--bg:#f5f7f1;--white:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+.wrap{width:min(68rem,calc(100% - 2rem));margin-inline:auto}
+.bar{background:#fff;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;min-height:4rem}
+.brand{font-size:1.125rem;font-weight:750;display:flex;gap:.6rem;align-items:center}
+.brand-mark,.icon{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:.8rem;background:#dcebe1;color:#224839;font-size:1.25rem}
+main{padding-block:1.5rem 3rem}
+.hero{background:#e0eee3;border:1px solid #cbded0;border-radius:1.5rem;padding:clamp(1.4rem,4vw,2.8rem);display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.75rem}
+.hero h1{margin:.35rem 0 .45rem;font-size:clamp(2.05rem,5vw,3.65rem);line-height:1.05;letter-spacing:-.055em}
+.hero p,.panel p{margin:.4rem 0;color:var(--muted)}
+.hero .date{font-weight:700;color:var(--green)}
+.hero-art{flex:0 0 auto;width:7rem;height:7rem;border-radius:50%;background:#cbe1d1;position:relative;display:grid;place-items:center;color:#315f4b}
+.hero-art span{font:5rem/1 Georgia,serif}
+.hero-art i,.hero-art b{position:absolute;font-style:normal}
+.hero-art i{top:.85rem;right:1.1rem}.hero-art b{bottom:1rem;left:1rem}
+h2{font-size:1.3rem;margin:0 0 .8rem;letter-spacing:-.02em}
+h3{font-size:1.05rem;margin:.75rem 0 .1rem}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:1.1rem;padding:1.15rem}
+.card{display:flex;flex-direction:column;align-items:flex-start}
+[data-kind="diaper"] .icon{background:#f7e9d7;color:#784921}
+[data-kind="condition"] .icon{background:#eae5f6;color:#504074}
+.card .stat{font-size:1.4rem;font-weight:750;color:var(--ink);overflow-wrap:anywhere}
+.card .latest{font-size:.9rem;margin:0 0 1rem;overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit}
+button{border:0;border-radius:.65rem;padding:.62rem .9rem;font-weight:680;cursor:pointer;min-height:2.75rem}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #34795e;outline-offset:2px}
+.primary{background:var(--green);color:#fff}
+.quiet,.card button{background:#eef3ed;color:var(--green)}
+.card button{margin-top:auto;width:100%;text-align:left}
+.history{margin-top:1.4rem}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+.section-head h2{margin:0}
+.filter{display:flex;align-items:center;gap:.55rem;font-weight:650}
+select,input,textarea{width:100%;border:1px solid #aebdb2;border-radius:.55rem;padding:.6rem .65rem;background:#fff;color:var(--ink)}
+#records{list-style:none;padding:0;margin:.7rem 0 0}
+#records li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:.65rem;border-top:1px solid var(--line);padding:.8rem 0}
+.note{white-space:pre-wrap;overflow-wrap:anywhere}
+time{font-size:.875rem;color:var(--muted);text-align:right}
+nav{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:.8rem}
+.login{max-width:30rem;margin:8vh auto 0}
+.login h1{margin:0;letter-spacing:-.04em}
+dialog{width:min(29rem,calc(100% - 2rem));max-height:calc(100% - 2rem);border:1px solid var(--line);border-radius:1.1rem;color:var(--ink);padding:1.2rem}
+dialog::backdrop{background:#152c22a6}
+form label{display:block;font-weight:650;margin:.85rem 0 .35rem}
+form label span{font-weight:400;color:var(--muted)}
+.error,.panel .error{color:#9c2929;margin:.5rem 0}
+#status:empty{display:none}
+@media(max-width:42rem){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:auto 1fr;column-gap:.75rem}.card .icon{grid-row:span 3}.card h3,.card .stat{margin:0}.card .latest{margin:.15rem 0 .75rem}.card button{grid-column:1/-1}.hero-art{width:3.75rem;height:3.75rem}.hero-art span{font-size:2.75rem}.hero-art i{top:0;right:.35rem}.hero-art b{display:none}}

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7f1">
+<title>Ruang Bayi — Catatan Harian</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<header class="bar"><div class="wrap top"><div class="brand"><span class="brand-mark" aria-hidden="true">♡</span> Ruang Bayi</div><button id="logout" class="quiet" hidden>Keluar</button></div></header>
+<main class="wrap">
+  <section id="login" class="login panel" hidden>
+    <h1>Buka catatan bayi</h1>
+    <p>Masukkan kunci akses keluarga untuk melihat dan menambah catatan.</p>
+    <form id="login-form">
+      <label for="key">Kunci akses</label>
+      <input id="key" type="password" autocomplete="current-password" required maxlength="256">
+      <p class="error" id="login-error" role="alert"></p>
+      <button class="primary">Masuk</button>
+    </form>
+  </section>
+  <p id="status" role="status"></p>
+  <button class="quiet" id="retry" hidden>Coba lagi</button>
+  <div id="dashboard" hidden>
+    <section class="hero">
+      <div>
+        <p class="date" id="date"></p>
+        <h1>Catatan harian bayi</h1>
+        <p>Pantau menyusui, ganti popok, dan kondisi terakhir dalam satu tempat.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>☾</span><i>✦</i><b>✧</b></div>
+    </section>
+    <section aria-labelledby="summary">
+      <h2 id="summary">Ringkasan hari ini</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section class="panel history" aria-labelledby="history">
+      <div class="section-head"><h2 id="history">Riwayat catatan</h2><label class="filter">Kategori <select id="filter"><option value="all">Semua kategori</option></select></label></div>
+      <ol id="records"></ol>
+      <p id="empty" hidden></p>
+      <nav id="pages" aria-label="Halaman riwayat" hidden>
+        <button id="prev" class="quiet">Sebelumnya</button><span id="page-label"></span><button id="next" class="quiet">Berikutnya</button>
+      </nav>
+    </section>
+  </div>
+</main>
+<dialog id="entry">
+  <form id="entry-form">
+    <div class="section-head"><h2 id="entry-title"></h2><button type="button" class="quiet" id="close">Tutup</button></div>
+    <label for="detail" id="detail-label"></label><select id="detail" required></select>
+    <label for="time">Tanggal dan jam</label><input id="time" type="datetime-local" required>
+    <label for="notes">Catatan <span>(opsional)</span></label>
+    <textarea id="notes" maxlength="500" rows="3" placeholder="Contoh: menyusu 15 menit"></textarea>
+    <p class="error" id="entry-error" role="alert"></p>
+    <button class="primary">Simpan catatan</button>
+  </form>
+</dialog>
+<template id="card"><article class="panel card"><span class="icon" aria-hidden="true"></span><h3></h3><p class="stat"></p><p class="latest"></p><button></button></article></template>
+<template id="row"><li><span class="icon" aria-hidden="true"></span><div><strong></strong><p class="note" hidden></p></div><time></time></li></template>
+</body>
+</html>
