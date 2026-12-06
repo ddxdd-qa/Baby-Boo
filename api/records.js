@@ -41,6 +41,11 @@ export default {
     const action = url.searchParams.get('action');
     const now = Math.floor(Date.now() / 1000);
     if (!key || key.length < 24 || !process.env.DATABASE_URL) {
+      console.error('Baby-Boo production configuration incomplete', {
+        accessKeyConfigured: Boolean(key),
+        accessKeyMeetsMinimumLength: Boolean(key && key.length >= 24),
+        databaseUrlConfigured: Boolean(process.env.DATABASE_URL),
+      });
       return reply({ error: 'Konfigurasi server belum lengkap.' }, 503);
     }
 
