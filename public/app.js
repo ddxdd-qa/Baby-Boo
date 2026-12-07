@@ -20,7 +20,7 @@ async function api(params, body) {
   });
   const data = await response.json().catch(() => null);
   if (!response.ok || !data) {
-    throw Object.assign(new Error(data?.error || 'Sambungan bermasalah. Coba lagi.'), { status: response.status, loginMethod: data?.loginMethod });
+    throw Object.assign(new Error(data?.error || 'Sambungan bermasalah. Coba lagi.'), { status: response.status });
   }
   return data;
 }
@@ -85,11 +85,6 @@ async function load(message = '') {
   } catch (error) {
     if (version !== requestVersion) return;
     if (error.status === 401) {
-      const google = error.loginMethod === 'google';
-      el('google-form').hidden = !google;
-      el('google-description').hidden = !google;
-      el('login-form').hidden = google;
-      el('key-description').hidden = google;
       signedIn(false);
       el('status').textContent = '';
     } else {
@@ -136,8 +131,9 @@ async function submit(form, errorId, callback) {
 el('login-form').addEventListener('submit', event => {
   event.preventDefault();
   submit(event.currentTarget, 'login-error', async () => {
-    await api({ action: 'login' }, { key: el('key').value });
+    await api({ action: 'login' }, { email: el('email').value, password: el('password').value });
     event.target.reset();
+    showPassword(false);
     el('login').hidden = true;
     await load();
   });
@@ -172,7 +168,7 @@ el('logout').addEventListener('click', async () => {
     el('status').textContent = '';
     el('retry').hidden = true;
     signedIn(false);
-    (el('google-form').hidden ? el('key') : el('google-form').querySelector('button')).focus();
+    el('email').focus();
   } catch (error) {
     el('status').textContent = error.message;
   } finally {
@@ -186,11 +182,10 @@ el('filter').addEventListener('change', () => { page = 0; load(); });
 el('prev').addEventListener('click', () => { page -= 1; load(); });
 el('next').addEventListener('click', () => { page += 1; load(); });
 el('retry').addEventListener('click', () => load());
-const loginResult = new URLSearchParams(location.search).get('login');
-if (loginResult) {
-  el('google-error').textContent = loginResult === 'denied'
-    ? 'Akun Google ini tidak terdaftar untuk Baby-Boo.'
-    : 'Login Google gagal. Coba lagi.';
-  history.replaceState(null, '', location.pathname);
+function showPassword(visible) {
+  el('password').type = visible ? 'text' : 'password';
+  el('show-password').setAttribute('aria-pressed', String(visible));
+  el('show-password').textContent = visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi';
 }
+el('show-password').addEventListener('click', () => showPassword(el('password').type === 'password'));
 load();

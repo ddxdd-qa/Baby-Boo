@@ -1,5 +1,4 @@
 import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
-import { googleLogin } from '../lib/google.mjs';
 import { neon } from '@neondatabase/serverless';
 
 const choices = new Map([
@@ -7,6 +6,7 @@ const choices = new Map([
   ['diaper', ['Pipis', 'BAB', 'Pipis dan BAB']],
   ['condition', ['Tenang', 'Aktif', 'Tidur', 'Rewel', 'Lainnya']],
 ]);
+const accountEmail = 'dedy.blinda94@gmail.com';
 const cookie = '__Host-ruang_bayi';
 const sessionLength = 60 * 60 * 24 * 7;
 const headers = { 'Cache-Control': 'no-store' };
@@ -14,7 +14,7 @@ const reply = (body, status = 200, extra = {}) =>
   Response.json(body, { status, headers: { ...headers, ...extra } });
 const digest = value => createHash('sha256').update(value).digest();
 const matches = (left, right) => timingSafeEqual(digest(left), digest(right));
-const sign = (expires, key) => createHmac('sha256', key).update('ruang-bayi:' + expires).digest('hex');
+const sign = (expires, key) => createHmac('sha256', key).update('ruang-bayi-account:' + expires).digest('hex');
 
 async function readBody(request) {
   if (!request.headers.get('content-type')?.startsWith('application/json') || !request.body) return null;
@@ -37,15 +37,11 @@ async function readBody(request) {
 
 export default {
   async fetch(request) {
-    const google = { id: process.env.GOOGLE_CLIENT_ID, secret: process.env.GOOGLE_CLIENT_SECRET };
-    const googleEnabled = Boolean(google.id || google.secret);
-    const key = googleEnabled && google.secret
-      ? createHmac('sha256', google.secret).update('baby-boo-google-session-v1').digest('hex')
-      : process.env.BABYBOO_KEY ?? process.env.APP_ACCESS_KEY;
+    const key = process.env.BABYBOO_KEY ?? process.env.APP_ACCESS_KEY;
     const url = new URL(request.url);
     const action = url.searchParams.get('action');
     const now = Math.floor(Date.now() / 1000);
-    if ((googleEnabled && (!google.id || !google.secret)) || !key || key.length < 24 || !process.env.DATABASE_URL) {
+    if (!key || key.length < 24 || !process.env.DATABASE_URL) {
       console.error('Baby-Boo production configuration incomplete', {
         accessKeyConfigured: Boolean(key),
         accessKeyMeetsMinimumLength: Boolean(key && key.length >= 24),
@@ -55,20 +51,17 @@ export default {
     }
 
     const expiresAt = String(now + sessionLength);
-    const sessionCookie = `${cookie}=${expiresAt}.${sign(expiresAt, key)}; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=${sessionLength}`;
-
-    if (googleEnabled && request.method === 'GET' && ['google', 'google-callback'].includes(action)) {
-      return googleLogin(request, url, google, sessionCookie);
-    }
+    const sessionCookie = `${cookie}=${expiresAt}.${sign(expiresAt, key)}; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=${sessionLength}`;
 
     if (request.method === 'POST' && request.headers.get('origin') !== url.origin) {
       return reply({ error: 'Permintaan ditolak.' }, 403);
     }
 
-    if (!googleEnabled && request.method === 'POST' && action === 'login') {
+    if (request.method === 'POST' && action === 'login') {
       const body = await readBody(request);
-      if (typeof body?.key !== 'string' || !matches(body.key, key)) {
-        return reply({ error: 'Kunci akses salah.' }, 401);
+      if (typeof body?.email !== 'string' || body.email.trim().toLowerCase() !== accountEmail ||
+        typeof body.password !== 'string' || !matches(body.password, key)) {
+        return reply({ error: 'Email atau kata sandi salah.' }, 401);
       }
       return reply({ ok: true }, 200, { 'Set-Cookie': sessionCookie });
     }
@@ -84,7 +77,7 @@ export default {
     const [expires, signature, rest] = session?.split('.') ?? [];
     if (!signature || rest !== undefined || !/^\d{10}$/.test(expires) ||
       Number(expires) <= now || !matches(signature, sign(expires, key))) {
-      return reply({ error: 'Masuk untuk membuka catatan.', loginMethod: googleEnabled ? 'google' : 'key' }, 401);
+      return reply({ error: 'Masuk untuk membuka catatan.' }, 401);
     }
 
     try {

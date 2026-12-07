@@ -13,16 +13,13 @@
 <main class="wrap">
   <section id="login" class="login panel" hidden>
     <h1>Buka catatan bayi</h1>
-    <p id="key-description">Masukkan kunci akses keluarga untuk melihat dan menambah catatan.</p>
-    <p id="google-description" hidden>Masuk dengan akun Google yang terdaftar.</p>
-    <p class="error" id="google-error" role="alert"></p>
-    <form id="google-form" action="/api/records" hidden>
-      <input type="hidden" name="action" value="google">
-      <button class="primary">Masuk dengan Google</button>
-    </form>
+    <p>Masuk dengan email dan kata sandi yang terdaftar.</p>
     <form id="login-form">
-      <label for="key">Kunci akses</label>
-      <input id="key" type="password" autocomplete="current-password" required maxlength="256">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" required maxlength="254">
+      <label for="password">Kata sandi</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+      <button class="quiet" id="show-password" type="button" aria-pressed="false">Tampilkan kata sandi</button>
       <p class="error" id="login-error" role="alert"></p>
       <button class="primary">Masuk</button>
     </form>
