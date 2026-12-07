@@ -20,7 +20,7 @@ async function api(params, body) {
   });
   const data = await response.json().catch(() => null);
   if (!response.ok || !data) {
-    throw Object.assign(new Error(data?.error || 'Sambungan bermasalah. Coba lagi.'), { status: response.status });
+    throw Object.assign(new Error(data?.error || 'Sambungan bermasalah. Coba lagi.'), { status: response.status, loginMethod: data?.loginMethod });
   }
   return data;
 }
@@ -85,6 +85,11 @@ async function load(message = '') {
   } catch (error) {
     if (version !== requestVersion) return;
     if (error.status === 401) {
+      const google = error.loginMethod === 'google';
+      el('google-form').hidden = !google;
+      el('google-description').hidden = !google;
+      el('login-form').hidden = google;
+      el('key-description').hidden = google;
       signedIn(false);
       el('status').textContent = '';
     } else {
@@ -167,7 +172,7 @@ el('logout').addEventListener('click', async () => {
     el('status').textContent = '';
     el('retry').hidden = true;
     signedIn(false);
-    el('key').focus();
+    (el('google-form').hidden ? el('key') : el('google-form').querySelector('button')).focus();
   } catch (error) {
     el('status').textContent = error.message;
   } finally {
@@ -181,4 +186,11 @@ el('filter').addEventListener('change', () => { page = 0; load(); });
 el('prev').addEventListener('click', () => { page -= 1; load(); });
 el('next').addEventListener('click', () => { page += 1; load(); });
 el('retry').addEventListener('click', () => load());
+const loginResult = new URLSearchParams(location.search).get('login');
+if (loginResult) {
+  el('google-error').textContent = loginResult === 'denied'
+    ? 'Akun Google ini tidak terdaftar untuk Baby-Boo.'
+    : 'Login Google gagal. Coba lagi.';
+  history.replaceState(null, '', location.pathname);
+}
 load();

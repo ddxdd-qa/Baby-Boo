@@ -15,3 +15,14 @@ Website catatan satu keluarga untuk menyusui, ganti popok, dan kondisi bayi. Jam
 Untuk pengembangan lokal, gunakan Node.js 22, `npm ci`, kemudian `npx vercel dev` dengan variabel yang sama dan database pengembangan tersendiri. Peramban modern mengizinkan cookie Secure pada localhost. Gunakan database terpisah untuk preview jika preview diaktifkan.
 
 Mengganti `BABYBOO_KEY` dan menerbitkan ulang aplikasi akan membatalkan sesi sebelumnya.
+
+## Masuk dengan satu akun Google
+
+Buat OAuth client jenis **Web application** di Google Cloud. Tambahkan
+`https://baby-boo-one.vercel.app/api/records?action=google-callback` sebagai
+Authorized redirect URI. Tambahkan kedua variabel `GOOGLE_CLIENT_ID` dan
+`GOOGLE_CLIENT_SECRET` di Vercel Production, lalu deploy ulang. Jika aplikasi
+OAuth Google masih berstatus Testing, masukkan `dedy.blinda94@gmail.com`
+sebagai test user. Baby-Boo menerima hanya alamat Gmail tersebut setelah Google
+memverifikasi alamatnya. Saat Google aktif, sesi lama berakhir dan akses
+dengan kunci keluarga dinonaktifkan.
