@@ -51,3 +51,10 @@ form label span{font-weight:400;color:var(--muted)}
 .error,.panel .error{color:#9c2929;margin:.5rem 0}
 #status:empty{display:none}
 @media(max-width:42rem){.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:auto 1fr;column-gap:.75rem}.card .icon{grid-row:span 3}.card h3,.card .stat{margin:0}.card .latest{margin:.15rem 0 .75rem}.card button{grid-column:1/-1}.hero-art{width:3.75rem;height:3.75rem}.hero-art span{font-size:2.75rem}.hero-art i{top:0;right:.35rem}.hero-art b{display:none}}
+
+.reminder{margin-top:1.4rem}
+.reminder form{display:flex;flex-wrap:wrap;align-items:end;gap:.6rem}
+.reminder input{width: min(11rem,100%)}
+.reminder #reminder-range{font-size:.9rem}
+#reminder-notice:not(:empty){margin-top:.75rem;padding:.7rem;border-radius:.65rem;background:#e0eee3;color:var(--green);font-weight:700}
+.reminder p:empty{display:none}

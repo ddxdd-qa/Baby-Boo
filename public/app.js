@@ -1,9 +1,12 @@
+import { setupReminder } from './reminder.js';
+
 const categories = {
   feeding: { name: 'Menyusui', icon: '♧', action: 'Catat menyusui', label: 'Jenis menyusui', example: 'Contoh: menyusu 15 menit', options: ['ASI kiri', 'ASI kanan', 'ASI kedua sisi', 'ASI perah', 'Susu formula'] },
   diaper: { name: 'Ganti popok', icon: '◈', action: 'Catat ganti popok', label: 'Isi popok', example: 'Contoh: popok cukup basah', options: ['Pipis', 'BAB', 'Pipis dan BAB'] },
   condition: { name: 'Kondisi bayi', icon: '♡', action: 'Catat kondisi bayi', label: 'Kondisi saat ini', example: 'Contoh: tenang setelah menyusu', options: ['Tenang', 'Aktif', 'Tidur', 'Rewel', 'Lainnya'] },
 };
 const el = id => document.getElementById(id);
+const setReminderSession = setupReminder(document);
 const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Makassar';
 const shortDate = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short', timeZone: timezone });
 const longDate = new Intl.DateTimeFormat('id-ID', { dateStyle: 'full', timeZone: timezone });
@@ -29,6 +32,7 @@ function signedIn(value) {
   el('login').hidden = value;
   el('dashboard').hidden = !value;
   el('logout').hidden = !value;
+  setReminderSession(value);
 }
 
 function render({ records, hasMore, today, latest }) {

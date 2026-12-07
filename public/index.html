@@ -39,6 +39,22 @@
       <h2 id="summary">Ringkasan hari ini</h2>
       <div class="cards" id="cards"></div>
     </section>
+    <section class="panel reminder" aria-labelledby="reminder-title">
+      <h2 id="reminder-title">Pengingat bayi</h2>
+      <p>Pengingat berjalan saat Baby-Boo terbuka di perangkat ini.</p>
+      <form id="reminder-form">
+        <div>
+          <label for="reminder-hours">Interval dalam jam</label>
+          <input id="reminder-hours" type="number" inputmode="decimal" min="0.25" max="24" step="0.25" value="3" required aria-describedby="reminder-range">
+        </div>
+        <button class="primary">Simpan pengingat</button>
+        <button id="reminder-stop" class="quiet" type="button" hidden>Matikan</button>
+      </form>
+      <p id="reminder-range">15 menit sampai 24 jam.</p>
+      <p id="reminder-status" role="status"></p>
+      <p id="reminder-capability"></p>
+      <p id="reminder-notice" role="alert"></p>
+    </section>
     <section class="panel history" aria-labelledby="history">
       <div class="section-head"><h2 id="history">Riwayat catatan</h2><label class="filter">Kategori <select id="filter"><option value="all">Semua kategori</option></select></label></div>
       <ol id="records"></ol>
